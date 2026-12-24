@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact</title>
+<meta name="theme-color" content="#03060F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<script src="look.js"></script>
+<script>
+  // Paste your Apps Script web app URL
+  const API = "https://script.google.com/macros/s/AKfycbzkRl44-M-sGbjSIQw5IKB64ZENcFdLltGjoqx9JOhfsRBsvo0VKD8oT_zcVHkkDJq6/exec";
+</script>
+<style>
+  :root { --bg:#03060F; --panel:#0A1122; --acc:#8FD8F2; --acc2:var(--acc); --link:var(--acc); --text:#E4F2FF; --muted:#9FB8E0; --btn:var(--text); --onbtn:var(--bg); --head:'Cormorant Garamond', Georgia, serif; --headsize:42px; --r:14px; --art:none; --artsize:auto; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background-color:var(--bg); background-image:var(--art); background-size:var(--artsize); color:var(--text); font-family:Inter, system-ui, sans-serif; display:flex; justify-content:center; padding:32px 18px 48px; }
+  main { width:100%; max-width:440px; display:flex; flex-direction:column; align-items:center; text-align:center; }
+  .logo { width:auto; height:auto; max-width:min(280px, 100%); max-height:200px; border-radius:20px; object-fit:contain; box-shadow:0 0 50px color-mix(in srgb, var(--acc) 30%, transparent); }
+  h1 { font-family:var(--head); font-weight:500; font-size:var(--headsize); line-height:1.15; overflow-wrap:anywhere; margin:22px 0 4px; }
+  .sub { margin:0; font-size:13px; letter-spacing:3px; text-transform:uppercase; color:var(--muted); }
+  .rule { width:56px; height:2px; background:var(--acc2); margin:22px auto; }
+  .btn { display:flex; align-items:center; justify-content:center; width:100%; min-height:52px; border-radius:var(--r); font:500 16px Inter, sans-serif; text-decoration:none; cursor:pointer; border:1px solid color-mix(in srgb, var(--acc) 30%, transparent); background:var(--panel); color:var(--text); margin-top:10px; }
+  .primary { background:var(--btn); color:var(--onbtn); border:none; margin-top:0; }
+  section { width:100%; margin-top:32px; padding:22px 20px; border:1px solid color-mix(in srgb, var(--acc) 30%, transparent); border-radius:18px; background:var(--panel); text-align:left; }
+  h2 { font-family:var(--head); font-weight:500; font-size:26px; margin:0 0 4px; }
+  .note { margin:0 0 14px; font-size:13px; color:var(--muted); line-height:1.5; }
+  label { display:block; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--muted); margin:12px 0 6px; }
+  input, textarea { width:100%; padding:13px 14px; border-radius:10px; border:1px solid color-mix(in srgb, var(--acc) 30%, transparent); background:var(--bg); color:var(--text); font:16px Inter, sans-serif; }
+  .consent { display:flex; gap:10px; align-items:flex-start; margin-top:14px; font-size:13px; line-height:1.4; text-transform:none; letter-spacing:0; }
+  .consent input { width:20px; height:20px; margin:0; flex:none; accent-color:var(--acc); }
+  .ok { display:none; margin-top:14px; color:var(--acc); }
+  [hidden] { display:none !important; }
+  .maillink { display:block; margin:-6px 0 22px; color:var(--link); font-size:16px; text-decoration:underline; text-underline-offset:4px; word-break:break-all; }
+  details { margin-top:14px; } summary { cursor:pointer; padding:10px 0; color:var(--link); font-size:15px; }
+  .pic { display:flex; align-items:center; gap:14px; text-transform:none; letter-spacing:0; font-size:15px; color:var(--text); cursor:pointer; }
+  .pic span { width:64px; height:64px; border-radius:50%; flex:none; border:1px dashed var(--acc); display:flex; align-items:center; justify-content:center; font-size:26px; color:var(--acc); background:center/cover no-repeat; }
+  .pic input { position:absolute; opacity:0; width:1px; height:1px; }
+  .pic:focus-within span { outline:2px solid var(--acc); outline-offset:3px; }
+  .face { width:120px; height:120px; border-radius:50%; object-fit:cover; }
+  footer { margin-top:28px; font-size:11px; letter-spacing:3px; color:var(--muted); opacity:.6; text-transform:uppercase; }
+</style>
+</head>
+<body>
+<main id="app">
+  <p id="status">Loading…</p>
+  <div id="card" hidden style="width:100%; display:flex; flex-direction:column; align-items:center">
+    <img class="logo" id="logo" alt="" hidden>
+    <img class="face" id="face" alt="" hidden style="margin-top:22px; border:2px solid var(--acc)">
+    <h1 id="nm"></h1>
+    <p class="sub" id="sub"></p>
+    <div class="rule" aria-hidden="true"></div>
+    <a id="mail" class="maillink" hidden></a>
+    <a id="map" class="maillink" target="_blank" rel="noopener" hidden></a>
+    <a id="tel" class="maillink" hidden></a>
+    <button class="btn primary" id="save" type="button">Save contact</button>
+    <p class="note" id="savehint" style="margin:10px 0 0; text-align:center">Adds the name, phone and email to your contacts. Then tap <b>Save</b> or <b>Create New Contact</b>.</p>
+    <a class="btn" id="safari" href="#" role="button" hidden>Add it here instead</a>
+    <a class="btn" id="web" target="_blank" rel="noopener" hidden>Visit website</a>
+    <section id="share" hidden>
+      <h2>Share your contact</h2>
+      <p class="note" id="shnote"></p>
+      <form id="lead">
+        <label class="pic"><span id="picview" aria-hidden="true">+</span><em id="pictext" style="font-style:normal">Add your photo (optional)</em><input type="file" id="pic" accept="image/*"></label>
+        <label for="n">Name</label><input id="n" name="name" autocomplete="name" required>
+        <label for="jt">Title (optional)</label><input id="jt" name="jobtitle" autocomplete="organization-title" placeholder="e.g. Designer, Buna Noir">
+        <label for="p">Phone</label><input id="p" name="phone" type="tel" autocomplete="tel" required>
+        <label for="e">Email (optional)</label><input id="e" name="email" type="email" autocomplete="email">
+        <details><summary>Add more details (optional)</summary>
+          <label for="co">Company</label><input id="co" name="company" autocomplete="organization">
+          <label for="lo">Location</label><input id="lo" name="place" placeholder="e.g. Bole, Addis Ababa, or a Maps link" autocomplete="street-address">
+          <label for="ws">Website or social link</label><input id="ws" name="website" inputmode="url" autocapitalize="none" placeholder="e.g. mysite.com">
+        </details>
+        <label for="m">Note (optional)</label><textarea id="m" name="note" rows="2"></textarea>
+        <label class="consent"><input type="checkbox" required> <span id="ctext"></span></label>
+        <button class="btn" type="submit">Send my contact</button>
+        <p class="ok" id="ok" role="status">Thank you! Your contact was sent.</p>
+      </form>
+    </section>
+  </div>
+  <footer>Made by Sirani</footer>
+</main>
+<script>
+const THEMES = { ice:["#03060F","#8FD8F2"], gold:["#0B0806","#D9B26A"], rose:["#1A0710","#E7A9A0"], emerald:["#03120C","#5FD3A0"], champagne:["#060B1A","#E6D3A3"] };
+const $ = (i) => document.getElementById(i);
+const q = new URLSearchParams(location.search);
+const id = q.get("id") || location.search.slice(1).split("&")[0] || location.hash.slice(1);
+function post(data) { return fetch(API, { method:"POST", body: JSON.stringify(data) }); }
+
+function useLook(l) { l = safeLook(l); if (!l) return; applyLook(document.documentElement, l); const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = l.bg; }
+const webUrl = v => /^https?:\/\//i.test(v) ? v : "https://" + v;
+const mapUrl = v => /^https?:\/\//i.test(v) ? v : "https://maps.google.com/?q=" + encodeURIComponent(v);
+// iPhone browsers other than Safari (Chrome, Google, Telegram) don't open the contact screen by themselves
+const notSafari = /iPhone|iPad/.test(navigator.userAgent) && !/Version\/[\d.]+.*Safari/.test(navigator.userAgent);
+// Contact files want long photo data split into short lines, each continued with a space
+function photoLine(b64) {
+  const t = "PHOTO;ENCODING=b;TYPE=JPEG:" + b64.replace(/\s+/g, ""), out = [t.slice(0, 74)];
+  for (let i = 74; i < t.length; i += 73) out.push(" " + t.slice(i, i + 73));
+  return out.join("\r\n");
+}
+// iPhone needs the N line (last;first) to show a name, not only FN
+function vcardName(name, company) {
+  const esc = v => v.replace(/([\\;,])/g, "\\$1");
+  const p = (name || "").trim().split(/\s+/).filter(Boolean);
+  const last = p.length > 1 ? p.pop() : "", first = p.join(" ");
+  const L = ["N:" + esc(last) + ";" + esc(first) + ";;;", "FN:" + esc((name || "").trim() || company || "Contact")];
+  if (!first && company) L.push("X-ABShowAs:COMPANY");
+  return L;
+}
+
+// "Add contact" from the email or Telegram: shows one shared contact, ready to save
+function showLead(key) {
+  fetch(API + "?lead=" + encodeURIComponent(key)).then(r => r.json()).then(function (c) {
+    if (!c.ok) { $("status").textContent = "This contact is not available."; return; }
+    useLook(c.look); document.title = c.name; if (c.photo) { $("logo").src = "data:image/jpeg;base64," + c.photo; $("logo").alt = "Photo of " + c.name; $("logo").className = "face"; $("logo").hidden = false; }
+    $("status").hidden = true; $("card").hidden = false;
+    $("nm").textContent = c.name; $("sub").textContent = [c.title, c.company].filter(Boolean).join(" · ");
+    if (c.phone) { $("tel").href = "tel:" + c.phone.replace(/[^\d+]/g, ""); $("tel").textContent = c.phone; $("tel").hidden = false; }
+    if (c.email) { $("mail").href = "mailto:" + c.email; $("mail").textContent = c.email; $("mail").hidden = false; }
+    if (c.location) { $("map").href = mapUrl(c.location); $("map").textContent = /^https?:/i.test(c.location) ? "Open location in Maps" : c.location; $("map").hidden = false; }
+    if (c.website) { $("web").href = webUrl(c.website); $("web").textContent = "Visit website"; $("web").hidden = false; }
+    $("save").textContent = "Add contact";
+    $("savehint").innerHTML = notSafari ? "Opens Safari, then your contact screen. If your phone asks, tap <b>Open</b>." : "Your contact screen should open by itself. If it doesn’t, tap the button.";
+    const open = function () {
+      const esc = v => v.replace(/([\\;,])/g, "\\$1");
+      const L = ["BEGIN:VCARD","VERSION:3.0",...vcardName(c.name, "")];
+      if (c.title) L.push("TITLE:" + esc(c.title));
+      if (c.phone) L.push("TEL;TYPE=CELL:" + c.phone);
+      if (c.email) L.push("EMAIL:" + c.email);
+      if (c.company) L.push("ORG:" + esc(c.company));
+      if (c.website) L.push("URL:" + webUrl(c.website));
+      if (c.location && !/^https?:/i.test(c.location)) L.push("ADR;TYPE=WORK:;;" + esc(c.location) + ";;;;");
+      if (c.photo) L.push(photoLine(c.photo));
+      L.push("NOTE:" + esc(("Met via my card. " + (c.note || "")).trim()), "END:VCARD");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([L.join("\r\n") + "\r\n"], { type: "text/vcard" }));
+      a.download = "contact.vcf"; document.body.appendChild(a); a.click(); a.remove();
+    };
+    // iPhone, outside Safari: jump to Safari, where the contact screen opens. Samsung and others stay in their own browser.
+    const toSafari = function () { location.href = "x-safari-" + location.href; };
+    $("save").addEventListener("click", notSafari ? toSafari : open);
+    if (notSafari) { $("safari").hidden = false; $("safari").addEventListener("click", function (ev) { ev.preventDefault(); open(); }); }
+    // Open the phone's contact screen straight away (once); the button stays as a backup
+    let seen = false; try { seen = sessionStorage.getItem("a" + key); sessionStorage.setItem("a" + key, "1"); } catch (e) {}
+    if (!seen) setTimeout(notSafari ? toSafari : open, 50);
+  }).catch(function () { $("status").textContent = "Couldn't load this contact. Check your internet and try again."; });
+}
+
+if (q.get("add")) showLead(q.get("add"));
+else if (!id) { $("status").textContent = "No card selected."; }
+else fetch(API + "?id=" + encodeURIComponent(id)).then(r => r.json()).then(function (c) {
+  if (!c.ok) { $("status").textContent = c.paused ? "This card is paused. Please contact its owner." : "This card is not available."; return; }
+  const t = THEMES[c.theme] || THEMES.ice;
+  document.documentElement.style.setProperty("--bg", t[0]); document.documentElement.style.setProperty("--acc", t[1]);
+  useLook(c.look);
+  document.title = c.name || "Contact";
+  $("status").hidden = true; $("card").hidden = false;
+  if (c.logo) { $("logo").src = c.logo; $("logo").alt = (c.company || c.name || "") + " logo"; $("logo").hidden = false; }
+  // The page shows only the logo; the contact photo goes into the saved contact
+
+  $("nm").textContent = c.name || c.company || "";
+  $("sub").textContent = [c.title, c.name ? c.company : ""].filter(Boolean).join(" · ");
+  if (c.email) { $("mail").href = "mailto:" + c.email + "?subject=" + encodeURIComponent("Nice to meet you"); $("mail").textContent = c.email; $("mail").hidden = false; }
+  if (c.location) { $("map").href = /^https?:/.test(c.location) ? c.location : "https://maps.google.com/?q=" + encodeURIComponent(c.location); $("map").textContent = (/^https?:/.test(c.location) ? "Open location in Maps" : c.location); $("map").hidden = false; }
+  if (c.website) { $("web").href = /^https?:/.test(c.website) ? c.website : "https://" + c.website; $("web").hidden = false; }
+  // Phone -> contacts (number only), Email -> mail app, Website -> browser, Save all -> full contact
+  function saveContact(full) {
+    const lines = ["BEGIN:VCARD","VERSION:3.0",...vcardName(c.name, c.company)];
+    if (c.company) lines.push("ORG:" + c.company);
+    if (c.title) lines.push("TITLE:" + c.title);
+    if (c.phone) lines.push("TEL;TYPE=CELL:" + c.phone);
+    if (full && c.email) lines.push("EMAIL:" + c.email);
+    if (full && c.website) lines.push("URL:" + c.website);
+    if (full && c.location && !/^https?:/.test(c.location)) lines.push("ADR;TYPE=WORK:;;" + c.location.replace(/;/g, " ").replace(/,/g, "\\,") + ";;;;");
+    if (c.photo) lines.push(photoLine(c.photo));
+    lines.push("END:VCARD");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([lines.join("\r\n") + "\r\n"], { type: "text/vcard" }));
+    a.download = (c.name || c.company || "contact").replace(/[^\w ]/g, "") + ".vcf";
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  // Button label follows what the card has
+  const lbl = c.phone && c.email && c.website ? "Save contact"
+            : c.phone && c.email ? "Save phone & email"
+            : c.phone ? "Save phone number"
+            : c.email ? "Save email" : "Save contact";
+  $("save").textContent = lbl;
+  if (!c.phone && !c.email && !c.location) { $("save").hidden = true; $("savehint").hidden = true; }
+  $("savehint").innerHTML = "Adds it to your contacts" + (c.location ? ", with the location" : "") + ". Then tap <b>Save</b> or <b>Create New Contact</b>.";
+  $("save").addEventListener("click", function () { saveContact(true); });
+  if (c.shareBack) {
+    const who = c.name || c.company;
+    $("share").hidden = false;
+    $("shnote").textContent = "Optional. Leave your details and " + who + " will get back to you.";
+    $("ctext").textContent = "I agree to share these details with " + who + " so they can contact me.";
+  }
+  try { if (!sessionStorage.getItem("v" + id)) { sessionStorage.setItem("v" + id, "1");
+    const ua = navigator.userAgent; post({ action:"visit", id:id, device: /iPhone|iPad/.test(ua) ? "iPhone" : /Android/.test(ua) ? "Android" : "Other" }); } } catch (e) {}
+}).catch(function () { $("status").textContent = "Couldn't load this card. Check your internet and try again."; });
+
+let leadPhoto = "";
+$("pic").addEventListener("change", async function () {
+  if (!this.files[0]) return;
+  try { leadPhoto = squareJpeg(await pictureToCanvas(this.files[0], 1200), 360, .82); $("picview").style.backgroundImage = "url(" + leadPhoto + ")"; $("picview").textContent = ""; $("pictext").textContent = "Photo added. Tap to change it."; }
+  catch (e) { $("pictext").textContent = e.message; }
+});
+$("lead").addEventListener("submit", function (ev) {
+  ev.preventDefault();
+  const f = ev.target, b = f.querySelector("button");
+  b.disabled = true; b.textContent = "Sending…";
+  post({ action:"lead", id:id, site:location.origin + location.pathname.replace(/[^/]*$/, ""), name:f.name.value, title:f.jobtitle.value, photo:leadPhoto, company:f.company.value, location:f.place.value, website:f.website.value, phone:f.phone.value, email:f.email.value, note:f.note.value })
+    .then(r => r.json()).then(function (r) {
+      if (!r.ok) throw new Error("not saved");
+      f.querySelectorAll("input,textarea").forEach(i => i.disabled = true);
+      b.hidden = true; $("ok").textContent = "Thank you! Your contact was sent."; $("ok").style.display = "block";
+    }).catch(function () {
+      b.disabled = false; b.textContent = "Try again";
+      $("ok").textContent = "We couldn't confirm it was sent. Check your internet and try again."; $("ok").style.display = "block";
+    });
+});
+</script>
+</body>
+</html>
