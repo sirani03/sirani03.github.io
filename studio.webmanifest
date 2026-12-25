@@ -1,0 +1,16 @@
+{
+ "name": "Sirani Studio",
+ "short_name": "Sirani",
+ "start_url": "studio.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#05070D",
+ "theme_color": "#05070D",
+ "icons": [
+  {
+   "src": "studio-icon.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
